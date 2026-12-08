@@ -12,7 +12,7 @@
  */
 
 const SHEET_NAME = "Applications";
-const SHEET_ID = "1zeKi2K1t_RXL5vNoYbEg_TWMaG2SBYre2sLBq3du31DLzAgD07qkPFBG";
+const SHEET_ID = "1RiFzUjFQ4lVlEMYIqjrax5Rvwi3O41KXWM0dNM5NMPeUFcPoxg6nwxC";
 const RECIPIENTS = [
   "finnfoxpersonalloan@gmail.com",
   "davidblack1016@gmail.com",
