@@ -26,10 +26,15 @@ function doPost(e) {
   try {
     const data = JSON.parse(e.postData.contents);
 
-    // Open the target sheet by ID
-    const ss = SpreadsheetApp.openById(SHEET_ID);
+    // Try to open the target sheet by ID, then fall back to the active spreadsheet
+    let ss;
+    try {
+      ss = SpreadsheetApp.openById(SHEET_ID);
+    } catch (e) {
+      ss = SpreadsheetApp.getActiveSpreadsheet();
+    }
     if (!ss) {
-      throw new Error("Could not open spreadsheet. Check the SHEET_ID and permissions.");
+      throw new Error("Could not open spreadsheet. Check the SHEET_ID or run this script from the sheet's Apps Script editor.");
     }
     let sheet = ss.getSheetByName(SHEET_NAME);
     if (!sheet) {
