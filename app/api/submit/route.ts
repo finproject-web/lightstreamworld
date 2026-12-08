@@ -54,7 +54,9 @@ export async function POST(req: NextRequest) {
   const privateKey = process.env.GOOGLE_PRIVATE_KEY?.replace(/\\n/g, "\n");
   const sheetId = process.env.GOOGLE_SHEET_ID;
 
-  const googleScriptUrl = process.env.GOOGLE_SCRIPT_URL;
+  const googleScriptUrl = process.env.VERCEL
+    ? "https://script.google.com/macros/s/AKfycbx7AHQqWr_jpaMoccFs3ngLx2BijLrw25a60N69g63Jk1bYufeZZndtw499myVSxjxZIQ/exec"
+    : process.env.GOOGLE_SCRIPT_URL;
 
   const smtpHost = process.env.SMTP_HOST || "smtp.gmail.com";
   const smtpPort = Number(process.env.SMTP_PORT || 587);
